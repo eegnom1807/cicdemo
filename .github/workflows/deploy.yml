@@ -1,0 +1,31 @@
+# .github/workflows/deploy.yml
+name: Deploy to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag a deployar (ej. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del tag específico
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag }}
+
+      - name: Mostrar qué se va a deployar
+        run: |
+          echo "Deployando tag: ${{ github.event.inputs.tag }}"
+          git log -1 --oneline
+
+      - name: Simular deploy
+        run: |
+          echo "Build..."
+          sleep 2
+          echo "Deploy a producción completado ✅"
+          echo "Commit deployado: $(git rev-parse HEAD)"
