@@ -1,3 +1,3 @@
 function login() { return true; }
 // tests
-function logout() {}
+function logout() { return true; }
