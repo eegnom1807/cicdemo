@@ -1,1 +1,1 @@
-function login() {}
+function login() { return true; }
